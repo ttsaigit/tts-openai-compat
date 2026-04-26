@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tts-openai-compat"
+version = "0.1.0"
+description = "Drop-in OpenAI-compatible /v1/audio/speech server for any TTS engine. Pluggable Backend interface — wire-compatible with the OpenAI Python and JS SDKs."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "TTS.ai", email = "hello@tts.ai" }
+]
+keywords = ["tts", "openai", "openai-compatible", "fastapi", "speech-synthesis", "proxy", "api"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: FastAPI",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = []
+
+[project.optional-dependencies]
+server = ["fastapi>=0.110", "pydantic>=2.0"]
+ttsai = ["httpx>=0.27"]
+all = ["fastapi>=0.110", "pydantic>=2.0", "httpx>=0.27"]
+dev = ["pytest>=7.0", "fastapi>=0.110", "pydantic>=2.0", "httpx>=0.27"]
+
+[project.urls]
+Homepage = "https://tts.ai"
+Repository = "https://github.com/ttsaigit/tts-openai-compat"
+Issues = "https://github.com/ttsaigit/tts-openai-compat/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tts_openai_compat*"]
+exclude = ["tests*"]
